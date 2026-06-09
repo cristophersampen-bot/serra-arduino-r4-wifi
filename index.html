@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serra automatizzata con Arduino R4 WiFi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <h1>Serra Automatizzata</h1>
+      <div>
+        <a href="#introduzione">Introduzione</a>
+        <a href="#progetto">Progetto</a>
+        <a href="#circuito">Circuito</a>
+        <a href="#ai">AI</a>
+        <a href="#conclusione">Conclusione</a>
+      </div>
+    </nav>
+    <section>
+      <h2>Domotica con Arduino UNO R4 WiFi</h2>
+      <p>Relazione singola su un progetto di gruppo: progettazione di una serra automatizzata con sensori, attuatori, display I2C e relè.</p>
+    </section>
+  </header>
+
+  <main>
+    <section id="introduzione" class="card">
+      <h2>Introduzione</h2>
+      <p>
+        Il progetto consiste nella realizzazione di una serra automatizzata controllata da Arduino UNO R4 WiFi.
+        L’obiettivo è semplificare la gestione delle piante monitorando temperatura, umidità, luce e umidità del terreno,
+        e attivando automaticamente alcuni dispositivi come pompa dell’acqua, ventola, luci e segnalazioni.
+      </p>
+      <p>
+        Arduino R4 WiFi ha semplificato il lavoro perché integra la connessione WiFi direttamente sulla scheda.
+        Questo permette di controllare e monitorare la serra anche a distanza, usando dashboard online,
+        servizi cloud, notifiche o integrazioni con sistemi domotici.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Come Arduino R4 WiFi semplifica la domotica</h2>
+        <ul>
+          <li>Connessione WiFi integrata, senza moduli esterni.</li>
+          <li>Possibilità di inviare dati a dashboard online.</li>
+          <li>Controllo remoto tramite smartphone o computer.</li>
+          <li>Automazioni basate su soglie di temperatura, luce e umidità.</li>
+          <li>Integrazione con servizi come Arduino IoT Cloud, IFTTT o webhook.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Utilità dell’intelligenza artificiale</h2>
+        <p>
+          L’intelligenza artificiale è stata utile per organizzare le idee, scegliere i componenti,
+          creare una logica di funzionamento e scrivere una prima bozza del codice.
+          Inoltre ha aiutato a confrontare diverse soluzioni, ad esempio usare una fotoresistenza LDR
+          oppure un sensore digitale BH1750 per misurare la luce.
+        </p>
+      </article>
+    </section>
+
+    <section id="progetto" class="card">
+      <h2>Descrizione dell’ultimo progetto</h2>
+      <p>
+        Nell’ultimo progetto abbiamo simulato una serra intelligente capace di reagire automaticamente alle condizioni ambientali.
+        Il sistema legge i valori provenienti dai sensori e decide se attivare irrigazione, ventilazione o illuminazione.
+        I dati principali vengono mostrati su un display LCD con interfaccia I2C, così l’utente può controllare lo stato della serra in tempo reale.
+      </p>
+      <div class="highlight">
+        Esempio: se il terreno è troppo secco, Arduino attiva un relè che accende una pompa dell’acqua.
+        Se la temperatura supera una soglia, si accende una ventola.
+      </div>
+    </section>
+
+    <section id="circuito" class="card">
+      <h2>Circuito personalizzato</h2>
+      <h3>Componenti utilizzati</h3>
+      <ul class="columns">
+        <li>Arduino UNO R4 WiFi</li>
+        <li>Sensore temperatura/umidità DHT11 o DHT22</li>
+        <li>Sensore umidità terreno</li>
+        <li>Fotoresistenza LDR o BH1750</li>
+        <li>Display LCD 16x2 con modulo I2C</li>
+        <li>Modulo relè</li>
+        <li>Pompa dell’acqua</li>
+        <li>Ventola</li>
+        <li>LED per illuminazione</li>
+        <li>Buzzer di allarme</li>
+        <li>Resistenze e cavi jumper</li>
+        <li>Alimentatore esterno per attuatori</li>
+      </ul>
+
+      <h3>Collegamenti principali</h3>
+      <table>
+        <tr><th>Componente</th><th>Pin Arduino</th><th>Funzione</th></tr>
+        <tr><td>DHT11/DHT22</td><td>D2</td><td>Temperatura e umidità aria</td></tr>
+        <tr><td>Sensore umidità terreno</td><td>A0</td><td>Controllo irrigazione</td></tr>
+        <tr><td>LDR</td><td>A1</td><td>Rilevamento luce</td></tr>
+        <tr><td>Relè pompa</td><td>D7</td><td>Accensione pompa acqua</td></tr>
+        <tr><td>Ventola</td><td>D8</td><td>Raffreddamento serra</td></tr>
+        <tr><td>LED/lampada</td><td>D9</td><td>Illuminazione artificiale</td></tr>
+        <tr><td>Buzzer</td><td>D10</td><td>Allarme</td></tr>
+        <tr><td>Display I2C</td><td>SDA/SCL</td><td>Visualizzazione dati</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Logica di funzionamento</h2>
+      <ol>
+        <li>Arduino legge temperatura, umidità, luce e umidità del terreno.</li>
+        <li>Se il terreno è secco, il relè attiva la pompa.</li>
+        <li>Se la temperatura è alta, parte la ventola.</li>
+        <li>Se c’è poca luce, si accende il LED o una lampada.</li>
+        <li>Se un valore è critico, il buzzer segnala un problema.</li>
+        <li>I valori vengono mostrati sul display I2C e possono essere inviati via WiFi.</li>
+      </ol>
+    </section>
+
+    <section id="ai" class="card">
+      <h2>Ruolo del WiFi, cloud e notifiche</h2>
+      <p>
+        Grazie al WiFi, la serra può inviare dati a una dashboard online, ad esempio Arduino IoT Cloud.
+        In questo modo è possibile controllare temperatura, umidità e stato degli attuatori anche da smartphone.
+        Il sistema può anche inviare notifiche o email tramite servizi esterni come IFTTT quando si verifica un evento importante,
+        ad esempio terreno troppo secco o temperatura troppo alta.
+      </p>
+    </section>
+
+    <section class="card handwritten">
+      <h2>Parte scritta a mano</h2>
+      <p>
+        In questa sezione si può inserire una foto della relazione scritta a mano, come richiesto dalla consegna.
+      </p>
+      <div class="placeholder">Inserire qui immagine/foto della parte scritta a mano</div>
+    </section>
+
+    <section id="conclusione" class="card">
+      <h2>Conclusione</h2>
+      <p>
+        Il progetto della serra automatizzata mostra come Arduino UNO R4 WiFi possa essere usato per realizzare sistemi domotici semplici ma completi.
+        La scheda permette di collegare sensori e attuatori, automatizzare le decisioni e inviare dati tramite internet.
+        L’intelligenza artificiale è stata utile come supporto per progettare, organizzare la relazione e migliorare la logica del sistema.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Progetto di gruppo - Relazione singola | Arduino UNO R4 WiFi e domotica</p>
+  </footer>
+</body>
+</html>
